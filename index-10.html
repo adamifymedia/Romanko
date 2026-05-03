@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zámková dlažba – Stavebné Práce Roman</title>
+  <meta name="description" content="Zámková dlažba komplet od 28€/m². Príprava, obrubníky, pokládka. Zavolajte Romanovi." />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #111210;
+      --stone:  #2b2d28;
+      --mid:    #6b6f64;
+      --light:  #f2f0ec;
+      --white:  #fafaf8;
+      --accent: #d4620a;
+      --accent2:#b8520a;
+      --border: #d8d5d0;
+      --ff-head: 'Barlow Condensed', sans-serif;
+      --ff-body: 'Barlow', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 17px;
+    }
+
+    /* ── STICKY CTA BAR ────────────────────────────── */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px 20px;
+      box-shadow: 0 -4px 24px rgba(0,0,0,.18);
+    }
+    .sticky-bar a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-family: var(--ff-head);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: .03em;
+    }
+    .sticky-bar .phone-icon {
+      width: 22px; height: 22px;
+      fill: #fff;
+      flex-shrink: 0;
+    }
+    .sticky-bar .num {
+      font-size: 1.35rem;
+    }
+
+    /* ── HERO ──────────────────────────────────────── */
+    .hero {
+      background: var(--stone);
+      color: var(--white);
+      padding: 64px 24px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,.025) 0px,
+          rgba(255,255,255,.025) 1px,
+          transparent 1px,
+          transparent 60px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255,255,255,.025) 0px,
+          rgba(255,255,255,.025) 1px,
+          transparent 1px,
+          transparent 60px
+        );
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-family: var(--ff-head);
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: var(--ff-head);
+      font-size: clamp(2.8rem, 10vw, 5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -.01em;
+      margin-bottom: 22px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 3.5vw, 1.2rem);
+      color: #c8c6c2;
+      max-width: 480px;
+      margin-bottom: 36px;
+      line-height: 1.5;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-family: var(--ff-head);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: .03em;
+      padding: 16px 32px;
+      border-radius: 4px;
+      transition: background .15s;
+    }
+    .hero-cta:hover { background: var(--accent2); }
+    .hero-cta svg { width: 20px; height: 20px; fill: #fff; }
+
+    .hero-note {
+      margin-top: 16px;
+      font-size: .88rem;
+      color: #888;
+    }
+
+    /* ── SECTIONS SHARED ───────────────────────────── */
+    section { padding: 60px 24px; }
+    section + section { border-top: 1px solid var(--border); }
+    .inner { max-width: 680px; margin: 0 auto; }
+
+    .sec-label {
+      font-family: var(--ff-head);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-family: var(--ff-head);
+      font-size: clamp(1.8rem, 6vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -.01em;
+    }
+    p { color: var(--stone); margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── PROBLEM ───────────────────────────────────── */
+    .problem { background: var(--light); }
+    .worry-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .worry-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 1rem;
+      color: var(--stone);
+    }
+    .worry-list li::before {
+      content: '—';
+      color: var(--mid);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── SOLUTION ──────────────────────────────────── */
+    .solution-cards {
+      display: grid;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .card {
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 22px 22px 20px;
+      background: var(--white);
+    }
+    .card-num {
+      font-family: var(--ff-head);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-family: var(--ff-head);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .card p { font-size: .95rem; }
+
+    /* ── PRICE BREAKDOWN ───────────────────────────── */
+    .price-section { background: var(--stone); color: var(--white); }
+    .price-section .sec-label { color: var(--accent); }
+    .price-section h2 { color: var(--white); }
+    .price-section p { color: #c8c6c2; }
+
+    .price-tag {
+      font-family: var(--ff-head);
+      font-size: clamp(3rem, 12vw, 5.5rem);
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      margin: 20px 0 8px;
+    }
+    .price-tag span { font-size: 40%; color: #aaa; font-weight: 600; }
+
+    .includes {
+      list-style: none;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .includes li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 1rem;
+      color: #d8d5d0;
+    }
+    .includes li::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .price-note {
+      margin-top: 24px;
+      font-size: .88rem;
+      color: #888;
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+    }
+
+    /* ── HOW IT WORKS ──────────────────────────────── */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 28px;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      left: 21px;
+      top: 32px;
+      bottom: 32px;
+      width: 2px;
+      background: var(--border);
+    }
+    .step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 20px 0;
+    }
+    .step-n {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--ff-head);
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .step-body {}
+    .step-title {
+      font-family: var(--ff-head);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .step-desc { font-size: .95rem; color: var(--mid); margin-bottom: 0; }
+
+    /* ── FOR WHOM ──────────────────────────────────── */
+    .for-whom { background: var(--light); }
+    .whom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .whom-item {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 22px 18px;
+      text-align: center;
+    }
+    .whom-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .whom-label {
+      font-family: var(--ff-head);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* ── FINAL CTA ─────────────────────────────────── */
+    .final-cta {
+      text-align: center;
+      padding: 72px 24px 100px;
+    }
+    .final-cta h2 {
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      margin-bottom: 14px;
+    }
+    .final-cta p {
+      font-size: 1.05rem;
+      color: var(--mid);
+      margin-bottom: 36px;
+    }
+    .cta-big {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-family: var(--ff-head);
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      padding: 20px 40px;
+      border-radius: 4px;
+      transition: background .15s;
+    }
+    .cta-big:hover { background: var(--accent2); }
+    .cta-big svg { width: 24px; height: 24px; fill: #fff; }
+
+    /* ── FOOTER ────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 24px;
+      text-align: center;
+      font-size: .82rem;
+      color: var(--mid);
+    }
+
+    /* ── ANIMATIONS ────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 400px) {
+      .hero h1 { font-size: 2.4rem; }
+      .price-tag { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── STICKY CALL BAR ── -->
+<div class="sticky-bar">
+  <a href="tel:+421900000000">
+    <svg class="phone-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+    </svg>
+    <span class="num">0900 000 000</span>
+  </a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">Stavebné Práce Roman</span>
+    <h1>Zámková dlažba komplet<br><em>od 28 €/m²</em></h1>
+    <p class="hero-sub">Spravím od prípravy až po hotovo. Obrubníky, podklad, pokládka — všetko v jednej cene.</p>
+    <a href="tel:+421900000000" class="hero-cta">
+      <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      Zavolať Romanovi
+    </a>
+    <p class="hero-note">alebo napíšte správu — odpoviem do pár hodín</p>
+  </div>
+</section>
+
+<!-- ── PROBLEM ── -->
+<section class="problem">
+  <div class="inner fade-up">
+    <div class="sec-label">Prečo to väčšinou skončí bez výsledku</div>
+    <h2>Toto ľudia riešia pred každou dlažbou</h2>
+    <ul class="worry-list">
+      <li>Neviem čo všetko patrí do ceny a čo si musím zabezpečiť sám</li>
+      <li>Jeden ponúka len pokládku, druhý len materiál — a ja riešim troch ľudí</li>
+      <li>Cena sa dohodne, ale na konci je iná</li>
+      <li>Nikto nepríde pozrieť terén, hneď chcú zálohu</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── SOLUTION ── -->
+<section>
+  <div class="inner fade-up">
+    <div class="sec-label">Ako to robím ja</div>
+    <h2>Jedna cena, jeden človek, hotovo</h2>
+    <div class="solution-cards">
+      <div class="card">
+        <div class="card-num">01</div>
+        <div class="card-title">Riešim všetko sám</div>
+        <p>Príprava terénu, obrubníky, pokládka. Nemusíte hľadať ďalších ľudí.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <div class="card-title">Cenu poviem dopredu</div>
+        <p>Prídem sa pozrieť na miesto, dohovoríme cenu — a tá platí. Bez prekvapení na konci.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <div class="card-title">Bez zbytočnej rétorike</div>
+        <p>Prídete, pozriem, poviem čo sa dá a čo nie, dohodneme sa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICE BREAKDOWN ── -->
+<section class="price-section">
+  <div class="inner fade-up">
+    <div class="sec-label">Čo dostanete za tú cenu</div>
+    <h2>28 €/m² komplet — čo to znamená</h2>
+    <div class="price-tag">28 €<span>/m²</span></div>
+    <p>Cena závisí od terénu a komplikovanosti — preto prídem pozrieť. Ale základ je tu:</p>
+    <ul class="includes">
+      <li>Výkop a príprava podkladu (štrk, zhutňovanie)</li>
+      <li>Betónové obrubníky vrátane osadenia</li>
+      <li>Pieskové lôžko pod dlažbu</li>
+      <li>Pokládka zámkovej dlažby</li>
+      <li>Zamietanie škárovacieho piesku a dokončenie</li>
+    </ul>
+    <p class="price-note">Cena nezahŕňa materiál (dlažbu). Materiál si buď zabezpečíte sami, alebo ho vieme dojednať spolu — záleží na vás.</p>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section>
+  <div class="inner fade-up">
+    <div class="sec-label">Postup</div>
+    <h2>Ako to celé prebieha</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div class="step-body">
+          <div class="step-title">Zavoláte alebo napíšete</div>
+          <p class="step-desc">Poviete kde to je, čo zhruba chcete, dohodnem sa s vami na obhliadke.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div class="step-body">
+          <div class="step-title">Prídem sa pozrieť</div>
+          <p class="step-desc">Zmeriam, pozriem terén, poviem presnejšiu cenu a termín. Bez záväzku.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <div class="step-body">
+          <div class="step-title">Dohodnem, prídem, spravím</div>
+          <p class="step-desc">Keď sa dohodneme, dostavím sa v dohodnutý deň a spravím prácu od začiatku do konca.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOR WHOM ── -->
+<section class="for-whom">
+  <div class="inner fade-up">
+    <div class="sec-label">Pre koho</div>
+    <h2>Kde väčšinou robím</h2>
+    <div class="whom-grid">
+      <div class="whom-item">
+        <span class="whom-icon">🏠</span>
+        <div class="whom-label">Rodinné domy</div>
+      </div>
+      <div class="whom-item">
+        <span class="whom-icon">🅿️</span>
+        <div class="whom-label">Dvory a parkoviská</div>
+      </div>
+      <div class="whom-item">
+        <span class="whom-icon">🚗</span>
+        <div class="whom-label">Príjazdové cesty</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="final-cta fade-up">
+  <div class="sec-label" style="text-align:center">Kontakt</div>
+  <h2>Zavolajte a poviete čo potrebujete</h2>
+  <p>Nezáväzná obhliadka a nacenenie zadarmo.<br>Termín dohodnem podľa vás.</p>
+  <a href="tel:+421900000000" class="cta-big">
+    <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+    0900 000 000
+  </a>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  © 2024 Stavebné Práce Roman &nbsp;·&nbsp; IČO: 000 00 000
+</footer>
+
+<script>
+  // Fade-up on scroll
+  const items = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
